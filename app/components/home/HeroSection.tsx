@@ -21,7 +21,7 @@ const HeroSection: React.FC = () => {
             {/* Content */}
             <div className="absolute inset-0 flex flex-col items-center justify-center text-white text-center px-4">
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
-                    Welcome to    F-<span className="text-shujaa hover:text-shujaa-dark">Shujaa</span>
+                    Welcome to    F-<span className="text-shujaa hover:text-shujaa-dark transition duration-300">Shujaa</span>
 
                 </h1>
                 {/* <button className="bg-shujaa text-white px-8 py-3 rounded-lg text-lg hover:bg-shujaa-dark transition duration-300">

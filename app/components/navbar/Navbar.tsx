@@ -21,7 +21,7 @@ const Navbar = async () => {
                         F-<span className="text-shujaa hover:text-shujaa-dark">Shujaa</span>
                         </p>
                     </Link>
-
+//
                    
                     <div className="flex items-center space-x-6">
 

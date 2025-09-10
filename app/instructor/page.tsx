@@ -116,7 +116,7 @@ const CreateCoursePage = () => {
         const response = await apiService.post('/api/courses/create/', formData);
 
         if (response.success) {
-            router.push('/instructor/courses');
+            router.push('/courses');
         } else {
             const tmpErrors: string[] = Object.values(response).map((error: any) => error);
             setErrors(tmpErrors);
