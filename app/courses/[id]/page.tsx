@@ -5,8 +5,9 @@ import EnrollmentSidebar from "@/app/components/courses/EnrollementSidebar";
 import apiService from "@/app/services/apiService";
 import { getUserId } from "@/app/lib/actions";
 
-const CourseDetailPage = async ({ params }: { params: { id: string } }) => {
-    const course = await apiService.get(`/api/courses/${params.id}`);
+const CourseDetailPage = async ({ params }: { params: Promise<{ id: string }> }) => {
+    const { id } = await params;
+    const course = await apiService.get(`/api/courses/${id}`);
     const userId = await getUserId();
 
     console.log('userId', userId);

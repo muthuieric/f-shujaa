@@ -24,7 +24,7 @@ export async function handleRefresh() {
 
             if (json.access) {
                 // Await cookies().set since it's an async operation
-                await cookies().set('session_access_token', json.access, {
+                (await cookies()).set('session_access_token', json.access, {
                     httpOnly: true,
                     secure: false,
                     maxAge: 60 * 60, // 60 minutes
@@ -47,21 +47,21 @@ export async function handleRefresh() {
 
 // Handle login and set cookies
 export async function handleLogin(userId: string, accessToken: string, refreshToken: string) {
-    await cookies().set('session_userid', userId, {
+    (await cookies()).set('session_userid', userId, {
         httpOnly: true,
         secure: false,
         maxAge: 60 * 60 * 24 * 7, // One week
         path: '/'
     });
 
-    await cookies().set('session_access_token', accessToken, {
+    (await cookies()).set('session_access_token', accessToken, {
         httpOnly: true,
         secure: false,
         maxAge: 60 * 60, // 60 minutes
         path: '/'
     });
 
-    await cookies().set('session_refresh_token', refreshToken, {
+    (await cookies()).set('session_refresh_token', refreshToken, {
         httpOnly: true,
         secure: false,
         maxAge: 60 * 60 * 24 * 7, // One week
@@ -72,21 +72,21 @@ export async function handleLogin(userId: string, accessToken: string, refreshTo
 // Reset authentication cookies
 export async function resetAuthCookies() {
     // Await the cookie removal process to ensure proper execution
-    await cookies().set('session_userid', '', {
+    (await cookies()).set('session_userid', '', {
         httpOnly: true,
         secure: false,
         maxAge: 0, // This will delete the cookie
         path: '/'
     });
 
-    await cookies().set('session_access_token', '', {
+    (await cookies()).set('session_access_token', '', {
         httpOnly: true,
         secure: false,
         maxAge: 0, // This will delete the cookie
         path: '/'
     });
 
-    await cookies().set('session_refresh_token', '', {
+    (await cookies()).set('session_refresh_token', '', {
         httpOnly: true,
         secure: false,
         maxAge: 0, // This will delete the cookie
@@ -97,13 +97,13 @@ export async function resetAuthCookies() {
 // Get user ID from cookies
 export async function getUserId() {
     // Await the cookies().get to ensure the operation is asynchronous
-    const userId = await cookies().get('session_userid')?.value;
+    const userId = (await cookies()).get('session_userid')?.value;
     return userId ? userId : null;
 }
 
 // Get access token, or refresh it if necessary
 export async function getAccessToken() {
-    let accessToken = await cookies().get('session_access_token')?.value;
+    let accessToken = (await cookies()).get('session_access_token')?.value;
 
     if (!accessToken) {
         accessToken = await handleRefresh();
@@ -114,6 +114,6 @@ export async function getAccessToken() {
 
 // Get refresh token from cookies
 export async function getRefreshToken() {
-    const refreshToken = await cookies().get('session_refresh_token')?.value;
+    const refreshToken = (await cookies()).get('session_refresh_token')?.value;
     return refreshToken;
 }
