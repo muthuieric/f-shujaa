@@ -28,7 +28,7 @@ export type ConversationType = {
 };
 
 interface ConversationPageProps {
-    params: { id: string };
+    params: Promise<{ id: string }>;
 }
 
 const ConversationPage: React.FC<ConversationPageProps> = ({ params }) => {

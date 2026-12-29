@@ -5,8 +5,9 @@ import CourseList from "@/app/components/courses/CourseList";
 import apiService from "@/app/services/apiService";
 import { getUserId } from "@/app/lib/actions";
 
-const InstructorDetailPage = async ({ params }: { params: { id: string }}) => {
-    const instructor = await apiService.get(`/api/auth/${params.id}`); 
+const InstructorDetailPage = async ({ params }: { params: Promise<{ id: string }> }) => {
+    const { id } = await params;
+    const instructor = await apiService.get(`/api/auth/${id}`); 
     const userId = await getUserId();
 
     return (
@@ -24,10 +25,10 @@ const InstructorDetailPage = async ({ params }: { params: { id: string }}) => {
 
                         <h1 className="mt-6 text-2xl">{instructor.name}</h1>  
 
-                        {userId !== params.id && (
+                        {userId !== id && (
                             <ContactButton 
                                 userId={userId}
-                                instructorId={params.id} 
+                                instructorId={id} 
                             />
                         )}
                     </div>
@@ -36,7 +37,7 @@ const InstructorDetailPage = async ({ params }: { params: { id: string }}) => {
                 <div className="col-span-1 md:col-span-3 pl-0 md:pl-6">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <CourseList  
-                            instructor_id={params.id}  
+                            instructor_id={id}  
                         />
                     </div>
                 </div>
